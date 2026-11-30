@@ -15,17 +15,17 @@ output "api_endpoint" {
 
 output "frontend_s3_bucket" {
   description = "Nombre del bucket S3 para alojar el Frontend SPA"
-  value       = aws_s3_bucket.frontend.id
+  value       = data.aws_s3_bucket.frontend.id
 }
 
 output "frontend_website_url" {
   description = "URL del sitio web estático en S3 para el Frontend"
-  value       = "http://${aws_s3_bucket.frontend.website_endpoint}"
+  value       = "http://${data.aws_s3_bucket.frontend.website_endpoint}"
 }
 
 output "uploads_s3_bucket" {
   description = "Bucket S3 privado para almacenamiento de comprobantes de pago"
-  value       = aws_s3_bucket.uploads.id
+  value       = data.aws_s3_bucket.uploads.id
 }
 
 output "rds_endpoint" {

@@ -80,9 +80,9 @@ locals {
               JWT_SECRET=${var.jwt_secret}
               ADMIN_EMAIL=admin@course.com
               ADMIN_PASSWORD=AdminSecurePass2026!
-              S3_BUCKET_NAME=${aws_s3_bucket.uploads.id}
+              S3_BUCKET_NAME=${data.aws_s3_bucket.uploads.id}
               AWS_REGION=${var.aws_region}
-              CLIENT_URL=http://${aws_s3_bucket.frontend.website_endpoint}
+              CLIENT_URL=http://${data.aws_s3_bucket.frontend.website_endpoint}
               # Variables Multi-Cloud para Auditoría OCR
               GCP_VISION_API_KEY=${var.gcp_vision_api_key}
               AZURE_VISION_ENDPOINT=${var.azure_vision_endpoint}

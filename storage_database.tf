@@ -9,17 +9,12 @@ resource "random_string" "suffix" {
 }
 
 # 1. Bucket para Frontend Web (SPA)
-resource "aws_s3_bucket" "frontend" {
-  bucket        = "vacacionalpag-frontend-${random_string.suffix.result}"
-  force_destroy = true
-
-  tags = {
-    Name = "vacacionalpag-frontend"
-  }
+data "aws_s3_bucket" "frontend" {
+  bucket = "vacacionalpag-frontend-8hko1q"
 }
 
 resource "aws_s3_bucket_website_configuration" "frontend" {
-  bucket = aws_s3_bucket.frontend.id
+  bucket = data.aws_s3_bucket.frontend.id
 
   index_document {
     suffix = "index.html"
@@ -31,7 +26,7 @@ resource "aws_s3_bucket_website_configuration" "frontend" {
 }
 
 resource "aws_s3_bucket_public_access_block" "frontend" {
-  bucket = aws_s3_bucket.frontend.id
+  bucket = data.aws_s3_bucket.frontend.id
 
   block_public_acls       = false
   block_public_policy     = false
@@ -40,7 +35,7 @@ resource "aws_s3_bucket_public_access_block" "frontend" {
 }
 
 resource "aws_s3_bucket_policy" "frontend" {
-  bucket     = aws_s3_bucket.frontend.id
+  bucket     = data.aws_s3_bucket.frontend.id
   depends_on = [aws_s3_bucket_public_access_block.frontend]
 
   policy = jsonencode({
@@ -51,24 +46,19 @@ resource "aws_s3_bucket_policy" "frontend" {
         Effect    = "Allow"
         Principal = "*"
         Action    = "s3:GetObject"
-        Resource  = "${aws_s3_bucket.frontend.arn}/*"
+        Resource  = "${data.aws_s3_bucket.frontend.arn}/*"
       }
     ]
   })
 }
 
 # 2. Bucket Privado para Comprobantes de Pago
-resource "aws_s3_bucket" "uploads" {
-  bucket        = "vacacionalpag-uploads-${random_string.suffix.result}"
-  force_destroy = true
-
-  tags = {
-    Name = "vacacionalpag-uploads"
-  }
+data "aws_s3_bucket" "uploads" {
+  bucket = "vacacionalpag-uploads-8hko1q"
 }
 
 resource "aws_s3_bucket_public_access_block" "uploads" {
-  bucket = aws_s3_bucket.uploads.id
+  bucket = data.aws_s3_bucket.uploads.id
 
   block_public_acls       = true
   block_public_policy     = true
